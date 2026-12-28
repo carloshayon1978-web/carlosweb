@@ -248,6 +248,70 @@
 
     footer.site-footer p { margin: 0; font-size: 0.95rem; }
 
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin: 0 0 32px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat .num {
+      display: block;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1.1;
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .infographic {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .infographic svg {
+      display: block;
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .infographic figcaption {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .logo {
+      display: block;
+      width: min(260px, 100%);
+      height: auto;
+      margin: 0 0 16px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+      .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(30, 42, 56, 0.08); }
+    }
+
     .visually-hidden {
       position: absolute;
       width: 1px;
@@ -300,6 +364,12 @@
     <section id="about" aria-labelledby="about-title">
       <div class="wrap">
         <h2 id="about-title">עליי</h2>
+        <ul class="stats">
+          <li class="stat"><span class="num">19</span><span class="label">שנים במשטרה</span></li>
+          <li class="stat"><span class="num">3</span><span class="label">תארים אקדמיים</span></li>
+          <li class="stat"><span class="num">2017</span><span class="label">תחילת הלימוד העצמי בדיגיטל</span></li>
+          <li class="stat"><span class="num">3</span><span class="label">תחומי עיסוק מרכזיים</span></li>
+        </ul>
         <p>התחלתי את דרכי במשטרה כקצין חקירות. מאוחר יותר עברתי לתחום הערכת הסיכונים, ואני משמש גם כמנהל במדור. רקע החקירות והניתוח האנליטי הוא מה שמלווה אותי גם בעבודה הדיגיטלית.</p>
         <p>מאז 2017 אני לומד בעצמי פרסום דיגיטלי, בניית אתרים, פרסום בפייסבוק, מכירה באמזון ועבודה מול יצרנים בסין. היום אני עובד עם כלי בינה מלאכותית וכלי אוטומציה, ובונה פתרונות שמקלים על תהליכים בתחומים שאני פוגש בהם.</p>
         <p>הערכים שאני מביא לכל פרויקט הם אמינות, מקצועיות וכבוד הדדי. אמינות היא הערך המרכזי עבורי.</p>
@@ -326,11 +396,35 @@
       </div>
     </section>
 
+    <section id="infographic" aria-labelledby="infographic-title">
+      <div class="wrap">
+        <h2 id="infographic-title">איפה הדברים נפגשים</h2>
+        <figure class="infographic" style="margin:0">
+          <svg viewBox="0 0 600 390" role="img" aria-labelledby="venn-title venn-desc" xmlns="http://www.w3.org/2000/svg" font-family="Rubik, system-ui, sans-serif">
+            <title id="venn-title">שלושה תחומים עם חפיפה</title>
+            <desc id="venn-desc">שלושה מעגלים חופפים: משטרה והערכת סיכונים, העסקים הדיגיטליים של משפחתי, ופרויקטים עצמאיים בבינה מלאכותית. מרכז החפיפה מסומן במילה אוטומציה.</desc>
+            <circle cx="210" cy="160" r="130" fill="#2B5C8A" fill-opacity="0.14" stroke="#2B5C8A" stroke-width="2"/>
+            <circle cx="390" cy="160" r="130" fill="#4A5566" fill-opacity="0.14" stroke="#4A5566" stroke-width="2"/>
+            <circle cx="300" cy="250" r="125" fill="#1E2A38" fill-opacity="0.10" stroke="#1E2A38" stroke-width="2"/>
+            <text x="150" y="118" text-anchor="middle" font-size="18" font-weight="600" fill="#1E2A38">משטרה</text>
+            <text x="150" y="142" text-anchor="middle" font-size="14" fill="#4A5566">הערכת סיכונים</text>
+            <text x="450" y="118" text-anchor="middle" font-size="18" font-weight="600" fill="#1E2A38">עסקים דיגיטליים</text>
+            <text x="450" y="142" text-anchor="middle" font-size="14" fill="#4A5566">שיווק, אתרים, מכירה</text>
+            <text x="300" y="332" text-anchor="middle" font-size="18" font-weight="600" fill="#1E2A38">פרויקטים עצמאיים</text>
+            <text x="300" y="356" text-anchor="middle" font-size="14" fill="#4A5566">בינה מלאכותית וכלי תוכנה</text>
+            <text x="300" y="206" text-anchor="middle" font-size="20" font-weight="700" fill="#1F4A70">אוטומציה</text>
+          </svg>
+          <figcaption>החיבור בין העבודה במשטרה, העסקים הדיגיטליים והפרויקטים העצמאיים הוא תחום האוטומציה.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="businesses" aria-labelledby="businesses-title">
       <div class="wrap">
         <h2 id="businesses-title">העסקים</h2>
         <div class="grid">
           <article class="card">
+            <img class="logo" src="assets/balaolam-logo.png" width="623" height="113" alt="לוגו BalaOlam (באלעולם)">
             <h3>BalaOlam (באלעולם)</h3>
             <p>פטמות כסף תחת מותג משלנו. המוצרים מיוצרים בסין ומיובאים לישראל, ונמכרים ללקוחות קצה, כולל דרך אמזון, וליועצות הנקה. בנוסף, המותג מפעיל קורסים דיגיטליים.</p>
             <a class="card-link" href="https://www.balaolam.co.il" target="_blank" rel="noopener">לאתר BalaOlam<span class="visually-hidden"> (נפתח בחלון חדש)</span></a>

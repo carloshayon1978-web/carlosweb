@@ -329,6 +329,203 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
+
+    /* עיצוב זכוכית (glassmorphism) */
+    :root {
+      --glass: rgba(255, 255, 255, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-shadow: 0 8px 32px rgba(30, 42, 56, 0.12);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, #BFD6EA 0, transparent 38%),
+        radial-gradient(circle at 88% 12%, #D6E2EE 0, transparent 36%),
+        radial-gradient(circle at 70% 85%, #C9D7E8 0, transparent 42%),
+        linear-gradient(160deg, #EEF3F8 0%, #E3EAF2 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    .site-header,
+    .hero,
+    .card,
+    .stat,
+    .infographic,
+    .statement,
+    .tags li {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    footer.site-footer {
+      background: rgba(30, 42, 56, 0.88);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .site-header,
+      .hero,
+      .card,
+      .stat,
+      .infographic,
+      .statement,
+      .tags li {
+        background: rgba(255, 255, 255, 0.94);
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .site-header,
+      .hero,
+      .card,
+      .stat,
+      .infographic,
+      .statement,
+      .tags li {
+        background: #FFFFFF;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      footer.site-footer {
+        background: var(--ink);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+    /* עיצוב ניאוברוטליסטי: מסגרות עבות, צללים מוצקים, בלי טשטוש */
+    :root {
+      --nb-ink: #1E2A38;
+      --nb-paper: #F4F3EF;
+      --nb-white: #FFFFFF;
+      --nb-blue: #2B5C8A;
+      --nb-shadow: 6px 6px 0 var(--nb-ink);
+    }
+
+    body {
+      background: var(--nb-paper);
+      background-image: none;
+      min-height: auto;
+    }
+
+    .site-header,
+    .hero,
+    .card,
+    .stat,
+    .infographic,
+    .statement,
+    .tags li {
+      background: var(--nb-white);
+      border: 3px solid var(--nb-ink);
+      border-radius: 0;
+      box-shadow: var(--nb-shadow);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .site-header {
+      border-width: 0 0 3px 0;
+      box-shadow: 0 3px 0 var(--nb-ink);
+    }
+
+    .hero {
+      background: var(--nb-blue);
+      border-width: 0 0 3px 0;
+      box-shadow: none;
+      color: var(--nb-white);
+    }
+
+    .hero .eyebrow { color: #D9E6F2; }
+    .hero h1 { color: var(--nb-white); }
+    .hero .lead { color: var(--nb-white); }
+
+    nav a {
+      font-weight: 600;
+    }
+    nav a:hover {
+      background: var(--nb-ink);
+      color: var(--nb-white);
+      border-bottom-color: transparent;
+      padding: 4px 8px;
+    }
+
+    section + section {
+      border-top: 3px solid var(--nb-ink);
+    }
+
+    h2 {
+      display: inline-block;
+      background: var(--nb-ink);
+      color: var(--nb-white);
+      padding: 4px 14px;
+      font-weight: 700;
+    }
+
+    .stat .num {
+      color: var(--nb-blue);
+    }
+
+    .stat {
+      box-shadow: 4px 4px 0 var(--nb-ink);
+    }
+
+    .tags li {
+      border-width: 2px;
+      box-shadow: 3px 3px 0 var(--nb-ink);
+      color: var(--nb-ink);
+      font-weight: 500;
+    }
+
+    .timeline {
+      border-inline-start-width: 4px;
+      border-inline-start-color: var(--nb-ink);
+    }
+
+    .timeline .when {
+      color: var(--nb-ink);
+    }
+
+    .card-link {
+      color: var(--nb-ink);
+      font-weight: 700;
+      text-decoration-thickness: 3px;
+    }
+
+    .group h3 {
+      color: var(--nb-ink);
+    }
+
+    .infographic {
+      padding: 20px;
+    }
+
+    .card-link:focus-visible,
+    nav a:focus-visible {
+      outline-color: var(--nb-ink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .card { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+      .card:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 9px 9px 0 var(--nb-ink);
+      }
+    }
+
+    footer.site-footer {
+      background: var(--nb-ink);
+      border-top: 3px solid var(--nb-ink);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   </style>
 </head>
 <body>

@@ -526,6 +526,66 @@
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
+    /* כלי נגישות: הגדלת טקסט וניגודיות גבוהה */
+    html { font-size: 100%; }
+    html.text-large { font-size: 125%; }
+    html.text-xlarge { font-size: 150%; }
+
+    html.high-contrast {
+      --ink: #000000;
+      --muted: #1A1A1A;
+      --accent: #003A6B;
+      --accent-dark: #00274D;
+      --line: #000000;
+      --nb-ink: #000000;
+      --nb-paper: #FFFFFF;
+      --nb-blue: #003A6B;
+      --nb-shadow: 6px 6px 0 #000000;
+    }
+    html.high-contrast .hero .eyebrow { color: #FFFFFF; }
+    html.high-contrast .card-link { color: #000000; }
+
+    .a11y-panel {
+      position: fixed;
+      inset-block-end: 16px;
+      inset-inline-end: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .a11y-panel button {
+      font: inherit;
+      font-size: 1rem;
+      color: #FFFFFF;
+      background: var(--nb-ink);
+      border: 2px solid #FFFFFF;
+      border-radius: 0;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #000000;
+    }
+
+    .a11y-panel button[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--nb-ink);
+    }
+
+    .a11y-panel #a11y-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .a11y-panel #a11y-menu[hidden] { display: none; }
+
+    .a11y-panel button:focus-visible {
+      outline: 3px solid #FFFFFF;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--nb-ink);
+    }
   </style>
 </head>
 <body>
@@ -622,7 +682,7 @@
         <div class="grid">
           <article class="card">
             <img class="logo" src="assets/balaolam-logo.png" width="623" height="113" alt="לוגו BalaOlam (באלעולם)">
-            <h3>BalaOlam (באלעולם)</h3>
+            <h3><span lang="en">BalaOlam</span> (באלעולם)</h3>
             <p>פטמות כסף תחת מותג משלנו. המוצרים מיוצרים בסין ומיובאים לישראל, ונמכרים ללקוחות קצה, כולל דרך אמזון, וליועצות הנקה. בנוסף, המותג מפעיל קורסים דיגיטליים.</p>
             <a class="card-link" href="https://www.balaolam.co.il" target="_blank" rel="noopener">לאתר BalaOlam<span class="visually-hidden"> (נפתח בחלון חדש)</span></a>
           </article>
@@ -641,27 +701,27 @@
         <div class="group">
           <h3>בינה מלאכותית</h3>
           <ul class="tags">
-            <li>Claude</li>
-            <li>Claude Code</li>
-            <li>Gemini</li>
-            <li>ElevenLabs</li>
-            <li>Google Flow</li>
-            <li>Suno</li>
+            <li lang="en">Claude</li>
+            <li lang="en">Claude Code</li>
+            <li lang="en">Gemini</li>
+            <li lang="en">ElevenLabs</li>
+            <li lang="en">Google Flow</li>
+            <li lang="en">Suno</li>
           </ul>
         </div>
         <div class="group">
           <h3>אוטומציה ותוכנה</h3>
           <ul class="tags">
-            <li>Make</li>
-            <li>Google Workspace</li>
+            <li lang="en">Make</li>
+            <li lang="en">Google Workspace</li>
             <li>בניית אתרים</li>
           </ul>
         </div>
         <div class="group">
           <h3>פרסום דיגיטלי ומסחר</h3>
           <ul class="tags">
-            <li>Google Ads</li>
-            <li>Amazon Ads</li>
+            <li lang="en">Google Ads</li>
+            <li lang="en">Amazon Ads</li>
             <li>פרסום בפייסבוק</li>
             <li>מכירה באמזון</li>
             <li>עבודה מול יצרנים בסין</li>
@@ -674,7 +734,7 @@
     <section id="background" aria-labelledby="background-title">
       <div class="wrap">
         <h2 id="background-title">רקע</h2>
-        <ol class="timeline">
+        <ol class="timeline" role="list">
           <li>
             <span class="when">19 שנה במשטרה</span>
             <p>קצין חקירות, אחר כך קצין הערכה, והיום עוסק בהערכת סיכונים ומשמש כמנהל.</p>
@@ -700,7 +760,8 @@
       <div class="wrap">
         <h2 id="accessibility-title">הצהרת נגישות</h2>
         <div class="statement">
-          <p>האתר נבנה במטרה לעמוד בתקן הישראלי לנגישות תכנים באינטרנט (ת"י 5568) ברמה AA. האתר מותאם לניווט במקלדת, לקוראי מסך ולהגדלת טקסט.</p>
+          <p>האתר נבנה במטרה לעמוד בתקן הישראלי לנגישות תכנים באינטרנט (ת"י 5568), המבוסס על WCAG 2.0, ברמה AA. האתר מותאם לניווט במקלדת, לקוראי מסך ולהגדלת טקסט, ויש בו כלי להגדלת טקסט ולניגודיות גבוהה.</p>
+          <p>בדיקה חלקית בוצעה בתאריך 28.12.2026, שכללה תיוג תמונות, מבנה כותרות, שפת העמוד וגודל טקסט. ניגודיות הצבעים נבחנה לפי ערכי הצבעים בלבד ולא במדידה מלאה. לא נבדק עם קורא מסך מלא, ולכן זה ליקוי ידוע.</p>
           <p>אם נתקלתם בקושי בשימוש באתר, אשמח לשמוע. ניתן לפנות דרך אחד מאתרי העסקים המופיעים בעמוד.</p>
         </div>
       </div>
@@ -713,6 +774,56 @@
       <p>קרלוס חיון, 2026</p>
     </div>
   </footer>
+
+  <div class="a11y-panel">
+    <button type="button" id="a11y-toggle" aria-expanded="false" aria-controls="a11y-menu">כלי נגישות</button>
+    <div id="a11y-menu" hidden>
+      <button type="button" data-action="bigger">הגדלת טקסט</button>
+      <button type="button" data-action="smaller">הקטנת טקסט</button>
+      <button type="button" data-action="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+      <button type="button" data-action="reset">איפוס</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('a11y-toggle');
+      var menu = document.getElementById('a11y-menu');
+      var contrastBtn = menu.querySelector('[data-action="contrast"]');
+      var levels = ['', 'text-large', 'text-xlarge'];
+      var level = 0;
+
+      function setLevel(next) {
+        level = Math.max(0, Math.min(levels.length - 1, next));
+        levels.forEach(function (c) { if (c) root.classList.remove(c); });
+        if (levels[level]) root.classList.add(levels[level]);
+      }
+
+      toggle.addEventListener('click', function () {
+        var open = menu.hidden;
+        menu.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+
+      menu.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        if (action === 'bigger') setLevel(level + 1);
+        if (action === 'smaller') setLevel(level - 1);
+        if (action === 'contrast') {
+          var on = root.classList.toggle('high-contrast');
+          contrastBtn.setAttribute('aria-pressed', String(on));
+        }
+        if (action === 'reset') {
+          setLevel(0);
+          root.classList.remove('high-contrast');
+          contrastBtn.setAttribute('aria-pressed', 'false');
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
